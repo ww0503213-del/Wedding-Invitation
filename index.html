@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wedding Invitation — Elena Vance &amp; Julian Laurent. Saturday, June 19, 2027." />
+  <title>Elena &amp; Julian — Wedding Invitation</title>
+
+  <!-- Luxury Editorial Typography (graceful system serif/sans fallbacks included in CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-locked">
+  <!-- Ambient Golden Dust Particle Canvas (active during envelope opening & subtle scroll ambiance) -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       CUSTOMIZE: Background Music (Replace src with your local MP3/OGG path)
+       Note: Audio never auto-plays without user interaction.
+       If the local audio file is not yet added, script.js gracefully
+       synthesizes a gentle romantic ambient harp/pad melody via Web Audio API.
+       ========================================================= -->
+  <audio id="bg-music" loop preload="none">
+    <source src="music/wedding-theme.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Top Navigation & Audio Controls (revealed after opening envelope) -->
+  <header id="site-header" class="site-header" aria-label="Invitation Navigation">
+    <div class="header-inner">
+      <a href="#hero" class="header-monogram" aria-label="Back to top">
+        <!-- CUSTOMIZE: Couple Initials -->
+        <span data-config="initials">E &amp; J</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Sections">
+        <a href="#our-story">Our Story</a>
+        <a href="#details">Details</a>
+        <a href="#countdown">Countdown</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#rsvp">RSVP</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          id="replay-envelope-btn"
+          class="icon-pill-btn"
+          type="button"
+          title="Replay Envelope Opening"
+          aria-label="Replay Envelope Opening"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 7l9 6 9-6" />
+          </svg>
+          <span class="btn-label">Envelope</span>
+        </button>
+
+        <button
+          id="music-toggle-btn"
+          class="music-toggle-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Play romantic background music"
+        >
+          <span class="music-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="music-label">Music</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       OPENING EXPERIENCE: 3D LUXURY ENVELOPE & WAX SEAL
+       ========================================================= -->
+  <section
+    id="envelope-stage"
+    class="envelope-stage"
+    aria-label="Wedding Invitation Envelope"
+  >
+    <!-- Ambient Decorative Corner Florals -->
+    <div class="stage-floral stage-floral-tl" aria-hidden="true">
+      <svg viewBox="0 0 220 220" fill="none">
+        <path d="M10 10C55 30 85 75 110 130C70 115 35 80 10 10Z" fill="rgba(197,160,89,0.12)" stroke="rgba(197,160,89,0.45)" stroke-width="1"/>
+        <path d="M25 5C75 20 125 45 165 95" stroke="rgba(197,160,89,0.45)" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M5 35C25 85 50 135 95 175" stroke="rgba(197,160,89,0.4)" stroke-width="1.1" stroke-linecap="round"/>
+        <ellipse cx="92" cy="48" rx="18" ry="8" transform="rotate(-24 92 48)" fill="rgba(232,212,162,0.22)" stroke="rgba(197,160,89,0.45)" stroke-width="0.9"/>
+        <ellipse cx="132" cy="76" rx="16" ry="7" transform="rotate(-38 132 76)" fill="rgba(232,212,162,0.2)" stroke="rgba(197,160,89,0.45)" stroke-width="0.9"/>
+        <ellipse cx="46" cy="100" rx="17" ry="7.5" transform="rotate(55 46 100)" fill="rgba(232,212,162,0.22)" stroke="rgba(197,160,89,0.45)" stroke-width="0.9"/>
+        <circle cx="44" cy="44" r="6" fill="rgba(197,160,89,0.25)" stroke="rgba(197,160,89,0.55)" stroke-width="0.9"/>
+      </svg>
+    </div>
+
+    <div class="stage-floral stage-floral-br" aria-hidden="true">
+      <svg viewBox="0 0 220 220" fill="none">
+        <path d="M210 210C165 190 135 145 110 90C150 105 185 140 210 210Z" fill="rgba(197,160,89,0.12)" stroke="rgba(197,160,89,0.45)" stroke-width="1"/>
+        <path d="M195 215C145 200 95 175 55 125" stroke="rgba(197,160,89,0.45)" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M215 185C195 135 170 85 125 45" stroke="rgba(197,160,89,0.4)" stroke-width="1.1" stroke-linecap="round"/>
+        <ellipse cx="128" cy="172" rx="18" ry="8" transform="rotate(-24 128 172)" fill="rgba(232,212,162,0.22)" stroke="rgba(197,160,89,0.45)" stroke-width="0.9"/>
+        <ellipse cx="88" cy="144" rx="16" ry="7" transform="rotate(-38 88 144)" fill="rgba(232,212,162,0.2)" stroke="rgba(197,160,89,0.45)" stroke-width="0.9"/>
+        <ellipse cx="174" cy="120" rx="17" ry="7.5" transform="rotate(55 174 120)" fill="rgba(232,212,162,0.22)" stroke="rgba(197,160,89,0.45)" stroke-width="0.9"/>
+        <circle cx="176" cy="176" r="6" fill="rgba(197,160,89,0.25)" stroke="rgba(197,160,89,0.55)" stroke-width="0.9"/>
+      </svg>
+    </div>
+
+    <div class="envelope-stage-inner">
+      <p class="envelope-pretitle">Save the Date &amp; Formal Invitation</p>
+
+      <!-- 3D Perspective Container -->
+      <div class="envelope-scene" id="envelope-scene">
+        <div class="envelope-shadow" aria-hidden="true"></div>
+
+        <div class="envelope-wrapper" id="envelope-wrapper">
+          <!-- Layer 1: Envelope Back & Gold Botanical Foil Liner -->
+          <div class="envelope-back" aria-hidden="true">
+            <div class="envelope-liner">
+              <div class="liner-pattern"></div>
+            </div>
+          </div>
+
+          <!-- Layer 2: Rising Luxury Invitation Card inside the Pocket -->
+          <article class="envelope-card" id="envelope-card" aria-label="Invitation Preview Card">
+            <div class="envelope-card-border">
+              <div class="card-crest" aria-hidden="true">
+                <svg viewBox="0 0 80 40" fill="none">
+                  <path d="M5 20 Q22 5 40 20 Q58 35 75 20" stroke="#C5A059" stroke-width="1" fill="none"/>
+                  <path d="M15 20 Q28 10 40 20 Q52 30 65 20" stroke="#C5A059" stroke-width="0.7" opacity="0.6" fill="none"/>
+                  <circle cx="40" cy="20" r="3" fill="#C5A059"/>
+                </svg>
+              </div>
+              <p class="card-intro">Together with their families</p>
+              <h2 class="card-names">
+                <!-- CUSTOMIZE: Bride & Groom Names -->
+                <span data-config="brideFirst">Elena</span>
+                <span class="card-amp">&amp;</span>
+                <span data-config="groomFirst">Julian</span>
+              </h2>
+              <p class="card-invite">Request the honour of your presence</p>
+              <div class="card-divider"></div>
+              <!-- CUSTOMIZE: Wedding Date & Location -->
+              <p class="card-date" data-config="dateShort">June 19, 2027</p>
+              <p class="card-place" data-config="venueCity">Napa Valley, California</p>
+            </div>
+          </article>
+
+          <!-- Layer 3: Envelope Front Pocket (Left, Right & Bottom Flaps) -->
+          <div class="envelope-front" aria-hidden="true">
+            <div class="pocket-left"></div>
+            <div class="pocket-right"></div>
+            <div class="pocket-bottom"></div>
+            <div class="pocket-gold-trim"></div>
+          </div>
+
+          <!-- Layer 4: 3D Rotating Top Flap -->
+          <div class="envelope-flap" id="envelope-flap" aria-hidden="true">
+            <div class="flap-outer">
+              <div class="flap-border"></div>
+            </div>
+            <div class="flap-inner"></div>
+          </div>
+
+          <!-- Layer 5: Interactive Embossed Golden Wax Seal -->
+          <button
+            id="wax-seal"
+            class="wax-seal"
+            type="button"
+            aria-label="Tap to break the wax seal and open the wedding invitation"
+          >
+            <span class="wax-seal-halo" aria-hidden="true"></span>
+            <span class="wax-seal-body" aria-hidden="true">
+              <span class="wax-seal-rim"></span>
+              <!-- CUSTOMIZE: Couple Initials on Wax Seal -->
+              <span class="wax-seal-monogram" data-config="monogram">E&amp;J</span>
+              <!-- Fracture lines revealed briefly on press/crack -->
+              <svg class="wax-seal-crack" viewBox="0 0 100 100" fill="none">
+                <path d="M50 8 L46 32 L55 48 L43 68 L52 92" stroke="#FFF6DC" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M14 48 L35 44 L55 48 L74 56 L90 50" stroke="#FFF6DC" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Instruction Prompt Below Envelope -->
+      <div class="envelope-instruction" id="envelope-instruction">
+        <button id="open-text-trigger" class="instruction-btn" type="button">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>You&rsquo;re Invited &ndash; Tap to Open</span>
+        </button>
+        <p class="envelope-subhint">Click or touch the golden wax seal</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN VERTICALLY SCROLLABLE WEDDING INVITATION WEBSITE
+       ========================================================= -->
+  <main id="main-invitation" class="main-invitation" aria-hidden="true">
+
+    <!-- =======================================================
+         SECTION 1: WEDDING HERO
+         ======================================================= -->
+    <section id="hero" class="section hero-section">
+      <div class="hero-bg-ornaments" aria-hidden="true">
+        <div class="hero-glow hero-glow-1" data-parallax="0.18"></div>
+        <div class="hero-glow hero-glow-2" data-parallax="-0.14"></div>
+
+        <!-- Floating Botanical Illustrations -->
+        <svg class="hero-floral hero-floral-left" data-parallax="0.12" viewBox="0 0 260 420" fill="none">
+          <path d="M20 400 C60 310, 95 215, 75 95 C70 65, 52 35, 30 15" stroke="rgba(197,160,89,0.5)" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M72 225 C120 190, 165 155, 195 105" stroke="rgba(197,160,89,0.42)" stroke-width="1.1" stroke-linecap="round"/>
+          <ellipse cx="110" cy="175" rx="26" ry="11" transform="rotate(-32 110 175)" fill="rgba(232,212,162,0.22)" stroke="rgba(197,160,89,0.5)" stroke-width="1"/>
+          <ellipse cx="152" cy="142" rx="22" ry="9.5" transform="rotate(-40 152 142)" fill="rgba(232,212,162,0.18)" stroke="rgba(197,160,89,0.45)" stroke-width="1"/>
+          <ellipse cx="48" cy="130" rx="24" ry="10" transform="rotate(35 48 130)" fill="rgba(232,212,162,0.2)" stroke="rgba(197,160,89,0.45)" stroke-width="1"/>
+          <ellipse cx="52" cy="278" rx="25" ry="11" transform="rotate(-55 52 278)" fill="rgba(232,212,162,0.2)" stroke="rgba(197,160,89,0.45)" stroke-width="1"/>
+          <circle cx="196" cy="103" r="8" fill="rgba(197,160,89,0.18)" stroke="rgba(197,160,89,0.55)" stroke-width="1"/>
+          <circle cx="30" cy="16" r="6" fill="rgba(197,160,89,0.22)" stroke="rgba(197,160,89,0.55)" stroke-width="1"/>
+        </svg>
+
+        <svg class="hero-floral hero-floral-right" data-parallax="-0.12" viewBox="0 0 260 420" fill="none">
+          <path d="M240 400 C200 310, 165 215, 185 95 C190 65, 208 35, 230 15" stroke="rgba(197,160,89,0.5)" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M188 225 C140 190, 95 155, 65 105" stroke="rgba(197,160,89,0.42)" stroke-width="1.1" stroke-linecap="round"/>
+          <ellipse cx="150" cy="175" rx="26" ry="11" transform="rotate(32 150 175)" fill="rgba(232,212,162,0.22)" stroke="rgba(197,160,89,0.5)" stroke-width="1"/>
+          <ellipse cx="108" cy="142" rx="22" ry="9.5" transform="rotate(40 108 142)" fill="rgba(232,212,162,0.18)" stroke="rgba(197,160,89,0.45)" stroke-width="1"/>
+          <ellipse cx="212" cy="130" rx="24" ry="10" transform="rotate(-35 212 130)" fill="rgba(232,212,162,0.2)" stroke="rgba(197,160,89,0.45)" stroke-width="1"/>
+          <ellipse cx="208" cy="278" rx="25" ry="11" transform="rotate(55 208 278)" fill="rgba(232,212,162,0.2)" stroke="rgba(197,160,89,0.45)" stroke-width="1"/>
+          <circle cx="64" cy="103" r="8" fill="rgba(197,160,89,0.18)" stroke="rgba(197,160,89,0.55)" stroke-width="1"/>
+          <circle cx="230" cy="16" r="6" fill="rgba(197,160,89,0.22)" stroke="rgba(197,160,89,0.55)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="hero-frame">
+        <div class="hero-frame-inner">
+          <div class="ornament-divider hero-stagger" style="--stagger: 0" aria-hidden="true">
+            <svg viewBox="0 0 180 28" fill="none">
+              <line x1="0" y1="14" x2="64" y2="14" stroke="#C5A059" stroke-width="0.9" opacity="0.65"/>
+              <path d="M74 14 C80 6, 86 6, 90 14 C94 22, 100 22, 106 14" stroke="#C5A059" stroke-width="1.2" fill="none"/>
+              <circle cx="90" cy="14" r="2.8" fill="#C5A059"/>
+              <line x1="116" y1="14" x2="180" y2="14" stroke="#C5A059" stroke-width="0.9" opacity="0.65"/>
+            </svg>
+          </div>
+
+          <p class="hero-prelude hero-stagger" style="--stagger: 1">
+            Together with their families
+          </p>
+
+          <h1 class="hero-names hero-stagger" style="--stagger: 2">
+            <!-- CUSTOMIZE: Bride's Full Name -->
+            <span class="bride-name" data-config="brideFull">Elena Vance</span>
+            <span class="hero-ampersand" aria-label="and">&amp;</span>
+            <!-- CUSTOMIZE: Groom's Full Name -->
+            <span class="groom-name" data-config="groomFull">Julian Laurent</span>
+          </h1>
+
+          <p class="hero-request hero-stagger" style="--stagger: 3">
+            Request the pleasure of your company
+            <span class="hero-subrequest">at the celebration of their marriage</span>
+          </p>
+
+          <div class="hero-date-banner hero-stagger" style="--stagger: 4">
+            <!-- CUSTOMIZE: Wedding Date & Venue City -->
+            <span class="date-day" data-config="dayOfWeek">Saturday</span>
+            <span class="date-sep" aria-hidden="true">&bull;</span>
+            <time datetime="2027-06-19" data-config="dateFull">June 19, 2027</time>
+            <span class="date-sep" aria-hidden="true">&bull;</span>
+            <span class="date-place" data-config="venueCity">Napa Valley, California</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#our-story" class="scroll-indicator" aria-label="Scroll down to Our Story">
+        <span class="scroll-text">Scroll to Explore</span>
+        <span class="scroll-mouse" aria-hidden="true">
+          <span class="scroll-wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- =======================================================
+         SECTION 2: OUR STORY
+         ======================================================= -->
+    <section id="our-story" class="section story-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">A Love Written in Time</span>
+          <h2 class="section-title">Our Story</h2>
+          <div class="title-flourish" aria-hidden="true"></div>
+        </div>
+
+        <div class="story-editorial">
+          <!-- Couple Portrait Placeholder -->
+          <figure class="story-photo-wrap reveal-image">
+            <div class="story-photo-arch">
+              <!-- CUSTOMIZE: Replace src with your couple portrait image path (e.g. "images/couple-story.jpg") -->
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 760'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F6EFE4'/%3E%3Cstop offset='50%25' stop-color='%23EDE1CF'/%3E%3Cstop offset='100%25' stop-color='%23E3D1B6'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='38%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23FFFDF9' stop-opacity='0.9'/%3E%3Cstop offset='100%25' stop-color='%23D6BA8A' stop-opacity='0.18'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='600' height='760' fill='url(%23bg)'/%3E%3Crect width='600' height='760' fill='url(%23glow)'/%3E%3Crect x='36' y='36' width='528' height='688' rx='264' fill='none' stroke='%23C5A059' stroke-width='1.5' opacity='0.55'/%3E%3Crect x='50' y='50' width='500' height='660' rx='250' fill='none' stroke='%23C5A059' stroke-width='0.8' opacity='0.35'/%3E%3Cg fill='none' stroke='%23B48D44' stroke-width='1.4' opacity='0.75'%3E%3Cpath d='M300 175 C270 140 215 150 205 198 C195 250 260 295 300 325 C340 295 405 250 395 198 C385 150 330 140 300 175 Z' fill='rgba(197,160,89,0.08)'/%3E%3Ccircle cx='252' cy='430' r='44'/%3E%3Ccircle cx='348' cy='430' r='44'/%3E%3Cpath d='M160 540 C220 510 380 510 440 540'/%3E%3C/g%3E%3Ctext x='300' y='605' text-anchor='middle' font-family='Georgia, serif' font-size='34' font-style='italic' fill='%235C4F46'%3EElena %26amp; Julian%3C/text%3E%3Ctext x='300' y='642' text-anchor='middle' font-family='sans-serif' font-size='12' letter-spacing='4' fill='%238C7D70'%3EREPLACE WITH COUPLE PORTRAIT%3C/text%3E%3C/svg%3E"
+                alt="Elena and Julian couple portrait placeholder"
+                class="story-photo"
+              />
+            </div>
+            <figcaption class="story-caption">Autumn in Napa Valley &mdash; Engagement Portrait</figcaption>
+          </figure>
+
+          <!-- Romantic Narrative -->
+          <div class="story-content">
+            <div class="story-milestone reveal" style="--delay: 0.1s">
+              <span class="milestone-tag">Autumn 2021 &bull; Paris</span>
+              <h3 class="story-heading">Two Hearts, One Quiet Rainstorm</h3>
+              <p>
+                What began as a chance conversation under the glass awning of a small bookshop along the Seine
+                quickly grew into four-hour espresso mornings, handwritten postcards across continents,
+                and an unmistakable sense of coming home.
+              </p>
+            </div>
+
+            <div class="story-milestone reveal" style="--delay: 0.22s">
+              <span class="milestone-tag">Summer 2024 &bull; Amalfi Coast</span>
+              <h3 class="story-heading">A Promise Beneath Golden Citrus Groves</h3>
+              <p>
+                On a warm evening overlooking the Tyrrhenian Sea, surrounded by terraced lemon trees and
+                distant lanterns, Julian knelt with a vintage gold band and asked the easiest question
+                Elena had ever answered.
+              </p>
+            </div>
+
+            <div class="story-quote reveal" style="--delay: 0.34s">
+              <blockquote>
+                &ldquo;Whatever our souls are made of, his and mine are the same.&rdquo;
+              </blockquote>
+              <cite>&mdash; Emily Bront&euml;</cite>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 3: WEDDING DETAILS
+         ======================================================= -->
+    <section id="details" class="section details-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Save the Moment</span>
+          <h2 class="section-title">Wedding Details</h2>
+          <div class="title-flourish" aria-hidden="true"></div>
+        </div>
+
+        <div class="details-grid">
+          <!-- Card 1: Ceremony -->
+          <article class="detail-card reveal" style="--delay: 0.08s">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3">
+                <circle cx="19" cy="26" r="10" />
+                <circle cx="29" cy="26" r="10" />
+                <path d="M24 10l2.5 4.5L24 19l-2.5-4.5L24 10z" />
+              </svg>
+            </div>
+            <span class="detail-tag">The Ceremony</span>
+            <h3 class="detail-heading">Vows in the Rose Garden</h3>
+            <ul class="detail-list">
+              <!-- CUSTOMIZE: Ceremony Date, Day & Time -->
+              <li><strong>Date:</strong> <span data-config="dateFull">June 19, 2027</span></li>
+              <li><strong>Day:</strong> <span data-config="dayOfWeek">Saturday</span></li>
+              <li><strong>Time:</strong> <span data-config="ceremonyTime">4:30 PM</span></li>
+              <li><strong>Attire:</strong> Black-Tie Optional &amp; Garden Formal</li>
+            </ul>
+          </article>
+
+          <!-- Card 2: Venue & Location -->
+          <article class="detail-card detail-card-featured reveal" style="--delay: 0.18s">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3">
+                <path d="M24 41s13-11.2 13-22A13 13 0 0 0 11 19c0 10.8 13 22 13 22z" />
+                <circle cx="24" cy="19" r="4.5" />
+              </svg>
+            </div>
+            <span class="detail-tag">The Venue</span>
+            <!-- CUSTOMIZE: Venue Name & Address -->
+            <h3 class="detail-heading" data-config="venueName">Villa Aurelia Estate</h3>
+            <p class="detail-address" data-config="venueAddress">
+              480 Cypress Ridge Road<br />
+              Napa Valley, CA 94558
+            </p>
+            <!-- CUSTOMIZE: Google Maps URL -->
+            <a
+              id="view-location-btn"
+              class="btn-luxury btn-outline"
+              href="https://maps.google.com/?q=Napa+Valley+California"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>View Location</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M5 15L15 5M8 5h7v7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- Card 3: Reception -->
+          <article class="detail-card reveal" style="--delay: 0.28s">
+            <div class="detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3">
+                <path d="M14 10h8l-1 11a3 3 0 0 1-6 0l-1-11z" />
+                <path d="M26 10h8l-1 11a3 3 0 0 1-6 0l-1-11z" />
+                <path d="M18 24v13M14 37h8M30 24v13M26 37h8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="detail-tag">The Reception</span>
+            <h3 class="detail-heading">Grand Conservatory Evening</h3>
+            <ul class="detail-list">
+              <!-- CUSTOMIZE: Reception Details -->
+              <li><strong>Cocktails:</strong> 6:30 PM on the Marble Terrace</li>
+              <li><strong>Dinner:</strong> 7:30 PM Candlelit Conservatory</li>
+              <li><strong>Celebration:</strong> Live Quartet &amp; Dancing until Midnight</li>
+              <li><strong>Parking:</strong> Complimentary Valet at Estate Gates</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 4: LIVE COUNTDOWN
+         ======================================================= -->
+    <section id="countdown" class="section countdown-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Counting Every Heartbeat</span>
+          <h2 class="section-title">Until We Say &ldquo;I Do&rdquo;</h2>
+          <div class="title-flourish" aria-hidden="true"></div>
+        </div>
+
+        <div class="countdown-grid reveal" role="timer" aria-live="polite" aria-label="Wedding Countdown">
+          <div class="countdown-unit">
+            <div class="countdown-ring">
+              <span class="countdown-number" id="cd-days">000</span>
+            </div>
+            <span class="countdown-label">Days</span>
+          </div>
+
+          <div class="countdown-colon" aria-hidden="true">&middot;</div>
+
+          <div class="countdown-unit">
+            <div class="countdown-ring">
+              <span class="countdown-number" id="cd-hours">00</span>
+            </div>
+            <span class="countdown-label">Hours</span>
+          </div>
+
+          <div class="countdown-colon" aria-hidden="true">&middot;</div>
+
+          <div class="countdown-unit">
+            <div class="countdown-ring">
+              <span class="countdown-number" id="cd-minutes">00</span>
+            </div>
+            <span class="countdown-label">Minutes</span>
+          </div>
+
+          <div class="countdown-colon" aria-hidden="true">&middot;</div>
+
+          <div class="countdown-unit">
+            <div class="countdown-ring">
+              <span class="countdown-number" id="cd-seconds">00</span>
+            </div>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+
+        <p id="countdown-status" class="countdown-note reveal">
+          June 19, 2027 &bull; Four Thirty in the Afternoon
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 5: WEDDING GALLERY
+         ======================================================= -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Captured Memories</span>
+          <h2 class="section-title">Our Gallery</h2>
+          <div class="title-flourish" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- CUSTOMIZE: Replace each img src with your own photographs -->
+          <figure class="gallery-item gallery-item-tall reveal-image" style="--delay: 0.05s">
+            <button type="button" class="gallery-trigger" data-index="0" aria-label="View photo: Morning Light in Paris">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 800'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F7F1E8'/%3E%3Cstop offset='100%25' stop-color='%23E3D2BA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='800' fill='url(%23g1)'/%3E%3Crect x='30' y='30' width='540' height='740' fill='none' stroke='%23C5A059' stroke-width='1.2' opacity='0.55'/%3E%3Cpath d='M300 180 L300 540 M180 340 Q300 220 420 340' stroke='%23B48D44' stroke-width='1.2' fill='none' opacity='0.6'/%3E%3Ccircle cx='300' cy='280' r='85' fill='rgba(197,160,89,0.12)' stroke='%23C5A059' stroke-width='1'/%3E%3Ctext x='300' y='620' text-anchor='middle' font-family='Georgia, serif' font-size='28' font-style='italic' fill='%235C4F46'%3EMorning Light in Paris%3C/text%3E%3Ctext x='300' y='655' text-anchor='middle' font-family='sans-serif' font-size='11' letter-spacing='3' fill='%238C7D70'%3EPHOTO PLACEHOLDER 01%3C/text%3E%3C/svg%3E"
+                alt="Morning Light in Paris — engagement photo placeholder"
+              />
+              <span class="gallery-overlay">
+                <span class="gallery-caption">Morning Light in Paris</span>
+                <span class="gallery-zoom">View Portrait</span>
+              </span>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal-image" style="--delay: 0.12s">
+            <button type="button" class="gallery-trigger" data-index="1" aria-label="View photo: Along the Amalfi Cliffs">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 500'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F4ECE0'/%3E%3Cstop offset='100%25' stop-color='%23DFCCB0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='500' fill='url(%23g2)'/%3E%3Crect x='26' y='26' width='548' height='448' fill='none' stroke='%23C5A059' stroke-width='1.2' opacity='0.55'/%3E%3Cpath d='M90 310 Q210 210 330 290 T510 260' stroke='%23B48D44' stroke-width='1.5' fill='none' opacity='0.65'/%3E%3Ccircle cx='420' cy='150' r='42' fill='rgba(197,160,89,0.16)' stroke='%23C5A059' stroke-width='1'/%3E%3Ctext x='300' y='390' text-anchor='middle' font-family='Georgia, serif' font-size='26' font-style='italic' fill='%235C4F46'%3EAlong the Amalfi Cliffs%3C/text%3E%3Ctext x='300' y='422' text-anchor='middle' font-family='sans-serif' font-size='11' letter-spacing='3' fill='%238C7D70'%3EPHOTO PLACEHOLDER 02%3C/text%3E%3C/svg%3E"
+                alt="Along the Amalfi Cliffs — engagement photo placeholder"
+              />
+              <span class="gallery-overlay">
+                <span class="gallery-caption">Along the Amalfi Cliffs</span>
+                <span class="gallery-zoom">View Photo</span>
+              </span>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal-image" style="--delay: 0.19s">
+            <button type="button" class="gallery-trigger" data-index="2" aria-label="View photo: The Promise Ring">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 500'%3E%3Cdefs%3E%3ClinearGradient id='g3' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FAF6EE'/%3E%3Cstop offset='100%25' stop-color='%23E5D5BC'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='500' fill='url(%23g3)'/%3E%3Crect x='26' y='26' width='548' height='448' fill='none' stroke='%23C5A059' stroke-width='1.2' opacity='0.55'/%3E%3Ccircle cx='300' cy='210' r='72' fill='rgba(197,160,89,0.1)' stroke='%23C5A059' stroke-width='1.4'/%3E%3Cpolygon points='300,114 322,138 300,156 278,138' fill='rgba(255,255,255,0.7)' stroke='%23C5A059' stroke-width='1.2'/%3E%3Ctext x='300' y='385' text-anchor='middle' font-family='Georgia, serif' font-size='26' font-style='italic' fill='%235C4F46'%3EThe Promise Ring%3C/text%3E%3Ctext x='300' y='418' text-anchor='middle' font-family='sans-serif' font-size='11' letter-spacing='3' fill='%238C7D70'%3EPHOTO PLACEHOLDER 03%3C/text%3E%3C/svg%3E"
+                alt="The Promise Ring — photo placeholder"
+              />
+              <span class="gallery-overlay">
+                <span class="gallery-caption">The Promise Ring</span>
+                <span class="gallery-zoom">View Photo</span>
+              </span>
+            </button>
+          </figure>
+
+          <figure class="gallery-item gallery-item-tall reveal-image" style="--delay: 0.26s">
+            <button type="button" class="gallery-trigger" data-index="3" aria-label="View photo: Vineyard Sunset">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 800'%3E%3Cdefs%3E%3ClinearGradient id='g4' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3EAD9'/%3E%3Cstop offset='100%25' stop-color='%23DEC9A8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='800' fill='url(%23g4)'/%3E%3Crect x='30' y='30' width='540' height='740' rx='270' fill='none' stroke='%23C5A059' stroke-width='1.2' opacity='0.55'/%3E%3Ccircle cx='300' cy='310' r='96' fill='rgba(255,250,240,0.55)' stroke='%23C5A059' stroke-width='1'/%3E%3Cpath d='M130 470 Q300 410 470 470' stroke='%23B48D44' stroke-width='1.3' fill='none'/%3E%3Ctext x='300' y='620' text-anchor='middle' font-family='Georgia, serif' font-size='28' font-style='italic' fill='%235C4F46'%3EVineyard Sunset%3C/text%3E%3Ctext x='300' y='655' text-anchor='middle' font-family='sans-serif' font-size='11' letter-spacing='3' fill='%238C7D70'%3EPHOTO PLACEHOLDER 04%3C/text%3E%3C/svg%3E"
+                alt="Vineyard Sunset — engagement photo placeholder"
+              />
+              <span class="gallery-overlay">
+                <span class="gallery-caption">Vineyard Sunset</span>
+                <span class="gallery-zoom">View Portrait</span>
+              </span>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal-image" style="--delay: 0.33s">
+            <button type="button" class="gallery-trigger" data-index="4" aria-label="View photo: Botanical Conservatory">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 500'%3E%3Cdefs%3E%3ClinearGradient id='g5' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23F6EFE4'/%3E%3Cstop offset='100%25' stop-color='%23E8D8BF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='500' fill='url(%23g5)'/%3E%3Crect x='26' y='26' width='548' height='448' fill='none' stroke='%23C5A059' stroke-width='1.2' opacity='0.55'/%3E%3Cpath d='M160 310 C160 150 440 150 440 310 Z' fill='rgba(255,255,255,0.35)' stroke='%23C5A059' stroke-width='1.2'/%3E%3Cline x1='300' y1='170' x2='300' y2='310' stroke='%23C5A059' stroke-width='0.9' opacity='0.6'/%3E%3Ctext x='300' y='390' text-anchor='middle' font-family='Georgia, serif' font-size='26' font-style='italic' fill='%235C4F46'%3EBotanical Conservatory%3C/text%3E%3Ctext x='300' y='422' text-anchor='middle' font-family='sans-serif' font-size='11' letter-spacing='3' fill='%238C7D70'%3EPHOTO PLACEHOLDER 05%3C/text%3E%3C/svg%3E"
+                alt="Botanical Conservatory — venue photo placeholder"
+              />
+              <span class="gallery-overlay">
+                <span class="gallery-caption">Botanical Conservatory</span>
+                <span class="gallery-zoom">View Photo</span>
+              </span>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal-image" style="--delay: 0.4s">
+            <button type="button" class="gallery-trigger" data-index="5" aria-label="View photo: Champagne Toast">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 500'%3E%3Cdefs%3E%3ClinearGradient id='g6' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FAF5EC'/%3E%3Cstop offset='100%25' stop-color='%23E2CEB0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='500' fill='url(%23g6)'/%3E%3Crect x='26' y='26' width='548' height='448' fill='none' stroke='%23C5A059' stroke-width='1.2' opacity='0.55'/%3E%3Cpath d='M240 130 L265 230 L240 230 L265 130 M335 130 L360 230 L335 230 L360 130' stroke='%23B48D44' stroke-width='1.2' fill='none' opacity='0.65'/%3E%3Ccircle cx='300' cy='195' r='85' fill='rgba(197,160,89,0.08)' stroke='%23C5A059' stroke-width='1' stroke-dasharray='4 4'/%3E%3Ctext x='300' y='390' text-anchor='middle' font-family='Georgia, serif' font-size='26' font-style='italic' fill='%235C4F46'%3EChampagne Toast%3C/text%3E%3Ctext x='300' y='422' text-anchor='middle' font-family='sans-serif' font-size='11' letter-spacing='3' fill='%238C7D70'%3EPHOTO PLACEHOLDER 06%3C/text%3E%3C/svg%3E"
+                alt="Champagne Toast — photo placeholder"
+              />
+              <span class="gallery-overlay">
+                <span class="gallery-caption">Champagne Toast</span>
+                <span class="gallery-zoom">View Photo</span>
+              </span>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 6: WEDDING SCHEDULE (TIMELINE)
+         ======================================================= -->
+    <section id="schedule" class="section schedule-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">An Unforgettable Day</span>
+          <h2 class="section-title">Wedding Schedule</h2>
+          <div class="title-flourish" aria-hidden="true"></div>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="timeline-line" aria-hidden="true">
+            <span class="timeline-line-progress" id="timeline-progress"></span>
+          </div>
+
+          <article class="timeline-item timeline-left reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-time">4:00 PM</span>
+              <h3 class="timeline-title">Guest Arrival</h3>
+              <p>Welcome chimes, chilled elderflower champagne, and acoustic strings in the cypress courtyard.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item timeline-right reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-time">4:30 PM</span>
+              <h3 class="timeline-title">Wedding Ceremony</h3>
+              <p>Exchange of vows beneath the white rose arbor overlooking the Napa Valley hillside.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item timeline-left reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-time">5:30 PM</span>
+              <h3 class="timeline-title">Photography Session</h3>
+              <p>Golden-hour family portraits and candid keepsakes throughout the vineyard gardens.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item timeline-right reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-time">6:30 PM</span>
+              <h3 class="timeline-title">Reception &amp; Cocktails</h3>
+              <p>Artisanal hors d&rsquo;&oelig;uvres and signature botanical cocktails on the marble terrace.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item timeline-left reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-time">7:30 PM</span>
+              <h3 class="timeline-title">Candlelit Dinner</h3>
+              <p>A four-course seasonal wine-paired feast inside the glass-roofed Grand Conservatory.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item timeline-right reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-time">9:30 PM</span>
+              <h3 class="timeline-title">Celebration &amp; Dancing</h3>
+              <p>Cake cutting, first dance under starlit chandeliers, and late-night espresso martinis.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 7: INTERACTIVE RSVP
+         ======================================================= -->
+    <section id="rsvp" class="section rsvp-section">
+      <div class="container">
+        <div class="rsvp-card reveal">
+          <div class="rsvp-card-inner">
+            <div class="section-header">
+              <span class="section-eyebrow">Kindly Reply by May 1, 2027</span>
+              <h2 class="section-title">RSVP</h2>
+              <div class="title-flourish" aria-hidden="true"></div>
+            </div>
+
+            <form id="rsvp-form" class="rsvp-form" novalidate>
+              <!-- Guest Name -->
+              <div class="form-group">
+                <label for="guest-name" class="form-label">Guest Full Name <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="guest-name"
+                  name="guestName"
+                  class="form-input"
+                  placeholder="e.g., Clara &amp; Sebastian Montgomery"
+                  autocomplete="name"
+                  required
+                />
+                <span class="form-error" id="error-name" role="alert"></span>
+              </div>
+
+              <!-- Attendance Confirmation -->
+              <fieldset class="form-group form-fieldset">
+                <legend class="form-label">Attendance Confirmation <span aria-hidden="true">*</span></legend>
+                <div class="attendance-options">
+                  <label class="attendance-option">
+                    <input type="radio" name="attendance" value="accept" checked />
+                    <span class="attendance-box">
+                      <span class="attendance-title">Joyfully Accepts</span>
+                      <span class="attendance-sub">With delight &amp; celebration</span>
+                    </span>
+                  </label>
+                  <label class="attendance-option">
+                    <input type="radio" name="attendance" value="decline" />
+                    <span class="attendance-box">
+                      <span class="attendance-title">Regretfully Declines</span>
+                      <span class="attendance-sub">Celebrating from afar</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Number of Guests -->
+              <div class="form-group" id="guest-count-group">
+                <label for="guest-count" class="form-label">Number of Guests</label>
+                <div class="guest-stepper">
+                  <button type="button" id="guests-dec" class="stepper-btn" aria-label="Decrease number of guests">&minus;</button>
+                  <input
+                    type="number"
+                    id="guest-count"
+                    name="guestCount"
+                    class="form-input stepper-input"
+                    value="1"
+                    min="1"
+                    max="6"
+                    readonly
+                  />
+                  <button type="button" id="guests-inc" class="stepper-btn" aria-label="Increase number of guests">+</button>
+                </div>
+                <span class="form-error" id="error-count" role="alert"></span>
+              </div>
+
+              <!-- Optional Message -->
+              <div class="form-group">
+                <label for="guest-message" class="form-label">Wishes &amp; Notes <span class="optional-tag">(Optional)</span></label>
+                <textarea
+                  id="guest-message"
+                  name="guestMessage"
+                  class="form-input form-textarea"
+                  rows="3"
+                  placeholder="Share a warm wish, song request, or dietary note..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-luxury btn-primary rsvp-submit">
+                <span>Confirm Attendance</span>
+              </button>
+            </form>
+
+            <!-- Stylish Confirmation View (shown after valid RSVP submission) -->
+            <div id="rsvp-confirmation" class="rsvp-confirmation" hidden aria-live="polite">
+              <div class="confirmation-seal" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="28" stroke="#C5A059" stroke-width="1.5" />
+                  <circle cx="32" cy="32" r="22" stroke="#C5A059" stroke-width="0.8" stroke-dasharray="3 3" />
+                  <path d="M21 33l7 7 15-16" stroke="#9B7834" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3 id="confirm-title" class="confirm-title">Thank You for Your Response</h3>
+              <p id="confirm-summary" class="confirm-summary"></p>
+              <blockquote id="confirm-quote" class="confirm-note" hidden></blockquote>
+              <button type="button" id="rsvp-edit-btn" class="btn-luxury btn-outline">
+                Modify Response
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 8: CLOSING MESSAGE
+         ======================================================= -->
+    <footer id="closing" class="section closing-section">
+      <div class="container closing-inner reveal">
+        <div class="closing-wreath" aria-hidden="true">
+          <svg viewBox="0 0 180 90" fill="none">
+            <path d="M90 78 C55 72, 24 50, 16 18" stroke="#C5A059" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M90 78 C125 72, 156 50, 164 18" stroke="#C5A059" stroke-width="1.1" stroke-linecap="round"/>
+            <ellipse cx="42" cy="54" rx="12" ry="5" transform="rotate(-35 42 54)" fill="rgba(197,160,89,0.2)" stroke="#C5A059" stroke-width="0.9"/>
+            <ellipse cx="138" cy="54" rx="12" ry="5" transform="rotate(35 138 54)" fill="rgba(197,160,89,0.2)" stroke="#C5A059" stroke-width="0.9"/>
+            <ellipse cx="26" cy="34" rx="10" ry="4.5" transform="rotate(-55 26 34)" fill="rgba(197,160,89,0.18)" stroke="#C5A059" stroke-width="0.9"/>
+            <ellipse cx="154" cy="34" rx="10" ry="4.5" transform="rotate(55 154 34)" fill="rgba(197,160,89,0.18)" stroke="#C5A059" stroke-width="0.9"/>
+            <circle cx="90" cy="78" r="4" fill="#C5A059"/>
+          </svg>
+        </div>
+
+        <p class="closing-message">
+          Your Presence Will Make Our Day More Special.
+        </p>
+
+        <h2 class="closing-names">
+          <span data-config="brideFull">Elena Vance</span>
+          <span class="closing-amp">&amp;</span>
+          <span data-config="groomFull">Julian Laurent</span>
+        </h2>
+
+        <p class="closing-date" data-config="dateFull">June 19, 2027</p>
+
+        <div class="closing-actions">
+          <a href="#hero" class="closing-link">Back to Top</a>
+          <span aria-hidden="true">&bull;</span>
+          <button type="button" id="closing-replay-btn" class="closing-link closing-link-btn">Replay Envelope</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       GALLERY LIGHTBOX MODAL
+       ========================================================= -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Photo Lightbox"
+  >
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close gallery viewer">&times;</button>
+    <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">&#8249;</button>
+
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-meta">
+        <span id="lightbox-caption"></span>
+        <span id="lightbox-counter"></span>
+      </figcaption>
+    </figure>
+
+    <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
